@@ -25,6 +25,8 @@ const SUPABASE_ANON_KEY = 'tu-anon-key';
 **Arrastrar el widget "Formulario Solicitudes (Supabase)" desde la sección Client Extensions.**
 
 <img width="269" height="350" alt="image" src="https://github.com/user-attachments/assets/110a2f7a-a25d-41d6-b184-5b2808eb4202" /><br>
+![img.png](client-extensions/formulario-solicitudes/img.png)
+
 
 <h2>Decisiones técnicas</h2>
 
