@@ -1,0 +1,17 @@
+assemble:
+  - from: assets
+    into: static
+
+formulario-solicitudes-custom-element:
+  friendlyURLMapping: formulario-solicitudes
+  htmlElementName: formulario-solicitudes
+  instanceable: true
+  name: Formulario Solicitudes (Supabase)
+  portletCategoryName: category.client-extensions
+  type: customElement
+
+  # Cargamos JS/CSS desde el ZIP desplegado en /o/{extension}/static/...
+  urls:
+    - index.js
+  cssURLs:
+    - style.css

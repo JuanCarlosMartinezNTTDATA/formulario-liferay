@@ -1,0 +1,497 @@
+formulario-solicitudes {
+	--axet-bg: #f7faff;
+	--axet-surface: #ffffff;
+	--axet-text: #0b1220;
+	--axet-muted: #465a78;
+	--axet-border: rgba(15, 38, 84, 0.14);
+
+	--axet-blue-50: #eff6ff;
+	--axet-blue-100: #dbeafe;
+	--axet-blue-200: #bfdbfe;
+	--axet-blue-500: #3b82f6;
+	--axet-blue-600: #2563eb;
+	--axet-blue-700: #1d4ed8;
+
+	--axet-success: #0f766e;
+	--axet-success-bg: rgba(15, 118, 110, 0.12);
+	--axet-danger: #b42318;
+	--axet-danger-bg: rgba(180, 35, 24, 0.1);
+	--axet-warning: #b45309;
+
+	--axet-radius: 16px;
+	--axet-radius-sm: 12px;
+
+	--axet-shadow: 0 10px 30px rgba(10, 23, 55, 0.08);
+	--axet-shadow-sm: 0 6px 18px rgba(10, 23, 55, 0.08);
+
+	--axet-ring: 0 0 0 4px rgba(37, 99, 235, 0.18);
+
+	display: block;
+	color: var(--axet-text);
+	font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+}
+
+formulario-solicitudes .axet {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(180deg, var(--axet-bg), #ffffff);
+	border: 1px solid var(--axet-border);
+	border-radius: var(--axet-radius);
+	box-shadow: var(--axet-shadow);
+	padding: 22px;
+	max-width: 980px;
+	margin: 0 auto;
+}
+
+/* “Imagen” estética de fondo (estilo Apple): blobs suaves con gradientes. */
+formulario-solicitudes .axet::before {
+	content: '';
+	position: absolute;
+	inset: -140px;
+	background:
+		radial-gradient(720px 420px at 12% 8%, rgba(37, 99, 235, 0.18), rgba(37, 99, 235, 0) 60%),
+		radial-gradient(620px 380px at 88% 14%, rgba(29, 78, 216, 0.14), rgba(29, 78, 216, 0) 62%),
+		radial-gradient(520px 340px at 22% 92%, rgba(191, 219, 254, 0.55), rgba(191, 219, 254, 0) 58%),
+		radial-gradient(460px 320px at 92% 88%, rgba(219, 234, 254, 0.65), rgba(219, 234, 254, 0) 55%);
+	filter: blur(2px);
+	opacity: 0.9;
+	pointer-events: none;
+	z-index: 0;
+}
+
+formulario-solicitudes .axet > * {
+	position: relative;
+	z-index: 1;
+}
+
+formulario-solicitudes .axet__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 16px;
+	margin-bottom: 18px;
+}
+
+formulario-solicitudes .axet__title {
+	margin: 0;
+	font-size: 18px;
+	letter-spacing: -0.01em;
+}
+
+formulario-solicitudes .axet__subtitle {
+	margin: 6px 0 0;
+	color: var(--axet-muted);
+	font-size: 13px;
+	line-height: 1.35;
+}
+
+formulario-solicitudes .axet__banner {
+	margin: 12px 0 18px;
+	border-radius: var(--axet-radius-sm);
+	border: 1px solid var(--axet-border);
+	background: #fff;
+}
+
+formulario-solicitudes .axet__banner--success {
+	border-color: rgba(15, 118, 110, 0.25);
+	background: linear-gradient(180deg, rgba(15, 118, 110, 0.08), rgba(255, 255, 255, 1));
+}
+
+formulario-solicitudes .axet__banner--error {
+	border-color: rgba(180, 35, 24, 0.25);
+	background: linear-gradient(180deg, rgba(180, 35, 24, 0.08), rgba(255, 255, 255, 1));
+}
+
+formulario-solicitudes .axet__banner-content {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	padding: 12px 14px;
+}
+
+formulario-solicitudes .axet__banner-text {
+	font-size: 13px;
+	color: var(--axet-text);
+	line-height: 1.35;
+}
+
+formulario-solicitudes .axet__banner-actions {
+	flex: 0 0 auto;
+}
+
+formulario-solicitudes .axet__banner-btn {
+	border: 1px solid var(--axet-border);
+	background: rgba(255, 255, 255, 0.75);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	padding: 8px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	cursor: pointer;
+	transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+formulario-solicitudes .axet__banner-btn:focus-visible {
+	outline: none;
+	border-color: rgba(37, 99, 235, 0.45);
+	box-shadow: var(--axet-ring);
+}
+
+formulario-solicitudes .axet__banner-btn:hover {
+	transform: translateY(-1px);
+	border-color: rgba(37, 99, 235, 0.35);
+}
+
+formulario-solicitudes .axet__form {
+	background: rgba(255, 255, 255, 0.78);
+	border: 1px solid var(--axet-border);
+	border-radius: var(--axet-radius);
+	padding: 18px;
+	box-shadow: var(--axet-shadow-sm);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+formulario-solicitudes .axet__grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+}
+
+formulario-solicitudes .axet__field--full {
+	grid-column: 1 / -1;
+}
+
+formulario-solicitudes .axet__label {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	color: rgba(11, 18, 32, 0.92);
+	margin-bottom: 6px;
+	letter-spacing: 0.01em;
+}
+
+formulario-solicitudes .axet__input,
+formulario-solicitudes .axet__textarea,
+formulario-solicitudes .axet__select {
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid rgba(15, 38, 84, 0.18);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.9);
+	color: var(--axet-text);
+	padding: 11px 12px;
+	font-size: 13px;
+	outline: none;
+	transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+formulario-solicitudes .axet__textarea {
+	resize: vertical;
+	min-height: 110px;
+}
+
+formulario-solicitudes .axet__input:focus,
+formulario-solicitudes .axet__textarea:focus,
+formulario-solicitudes .axet__select:focus {
+	border-color: rgba(37, 99, 235, 0.6);
+	box-shadow: var(--axet-ring);
+	background: #fff;
+}
+
+formulario-solicitudes .axet__input:focus-visible,
+formulario-solicitudes .axet__textarea:focus-visible,
+formulario-solicitudes .axet__select:focus-visible {
+	outline: none;
+}
+
+formulario-solicitudes .axet__input[aria-invalid='true'],
+formulario-solicitudes .axet__textarea[aria-invalid='true'],
+formulario-solicitudes .axet__select[aria-invalid='true'] {
+	border-color: rgba(180, 35, 24, 0.55);
+	box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.1);
+}
+
+formulario-solicitudes .axet__hint {
+	margin-top: 6px;
+	font-size: 11px;
+	color: rgba(82, 98, 122, 0.92);
+	line-height: 1.2;
+}
+
+formulario-solicitudes .axet__error {
+	margin-top: 6px;
+	min-height: 16px;
+	font-size: 12px;
+	color: var(--axet-danger);
+	line-height: 1.2;
+}
+
+formulario-solicitudes .axet__actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	margin-top: 16px;
+}
+
+formulario-solicitudes .axet__button {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid rgba(37, 99, 235, 0.22);
+	background: linear-gradient(180deg, rgba(37, 99, 235, 1), rgba(29, 78, 216, 1));
+	color: #fff;
+	border-radius: 999px;
+	padding: 11px 16px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
+	transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease, opacity 160ms ease;
+}
+
+formulario-solicitudes .axet__button::before {
+	content: '';
+	position: absolute;
+	inset: -2px;
+	background: radial-gradient(600px 60px at 20% -10%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%);
+	opacity: 0.75;
+	pointer-events: none;
+}
+
+formulario-solicitudes .axet__button::after {
+	content: '';
+	position: absolute;
+	top: -60%;
+	left: -30%;
+	width: 40%;
+	height: 220%;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+	transform: rotate(18deg) translateX(-140%);
+	transition: transform 700ms ease;
+	pointer-events: none;
+}
+
+formulario-solicitudes .axet__button:hover {
+	transform: translateY(-2px);
+	filter: saturate(1.08);
+	box-shadow: 0 18px 38px rgba(37, 99, 235, 0.28);
+}
+
+formulario-solicitudes .axet__button:hover::after {
+	transform: rotate(18deg) translateX(320%);
+}
+
+formulario-solicitudes .axet__button:focus-visible {
+	outline: none;
+	box-shadow: var(--axet-ring), 0 18px 38px rgba(37, 99, 235, 0.22);
+}
+
+formulario-solicitudes .axet__button:active {
+	transform: translateY(0);
+}
+
+formulario-solicitudes .axet__button:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+	filter: grayscale(0.1);
+	box-shadow: none;
+	transform: none;
+}
+
+formulario-solicitudes .axet__spinner {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, 0.5);
+	border-top-color: rgba(255, 255, 255, 1);
+	animation: axet-spin 0.8s linear infinite;
+}
+
+@keyframes axet-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+formulario-solicitudes .axet__form-note {
+	color: var(--axet-muted);
+	font-size: 12px;
+}
+
+formulario-solicitudes .axet__list {
+	margin-top: 18px;
+	background: rgba(255, 255, 255, 0.74);
+	border: 1px solid var(--axet-border);
+	border-radius: var(--axet-radius);
+	padding: 16px 18px;
+}
+
+formulario-solicitudes .axet__list-header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+formulario-solicitudes .axet__list-title {
+	margin: 0;
+	font-size: 14px;
+	letter-spacing: -0.01em;
+}
+
+formulario-solicitudes .axet__list-meta {
+	color: var(--axet-muted);
+	font-size: 12px;
+}
+
+formulario-solicitudes .axet__items {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: 10px;
+}
+
+formulario-solicitudes .axet__item {
+	border: 1px solid rgba(15, 38, 84, 0.14);
+	border-radius: 14px;
+	padding: 12px 12px 10px;
+	background: rgba(255, 255, 255, 0.92);
+	transition: border-color 140ms ease, transform 140ms ease;
+}
+
+formulario-solicitudes .axet__item:hover {
+	border-color: rgba(37, 99, 235, 0.25);
+	transform: translateY(-1px);
+}
+
+formulario-solicitudes .axet__item-top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 6px;
+}
+
+formulario-solicitudes .axet__item-title {
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+formulario-solicitudes .axet__item-desc {
+	color: rgba(11, 18, 32, 0.86);
+	font-size: 12.5px;
+	line-height: 1.35;
+	margin-bottom: 8px;
+	white-space: pre-wrap;
+}
+
+formulario-solicitudes .axet__item-meta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--axet-muted);
+	font-size: 11.5px;
+}
+
+formulario-solicitudes .axet__dot {
+	opacity: 0.6;
+}
+
+formulario-solicitudes .axet__pill {
+	font-size: 11px;
+	font-weight: 700;
+	padding: 6px 8px;
+	border-radius: 999px;
+	border: 1px solid rgba(15, 38, 84, 0.14);
+	background: rgba(239, 246, 255, 0.85);
+	color: rgba(29, 78, 216, 0.95);
+	min-width: 40px;
+	text-align: center;
+}
+
+formulario-solicitudes .axet__pill--p1 {
+	background: rgba(219, 234, 254, 0.9);
+}
+
+formulario-solicitudes .axet__pill--p2 {
+	background: rgba(191, 219, 254, 0.9);
+}
+
+formulario-solicitudes .axet__pill--p3 {
+	background: rgba(147, 197, 253, 0.35);
+}
+
+formulario-solicitudes .axet__pill--p4 {
+	background: rgba(37, 99, 235, 0.14);
+	color: rgba(29, 78, 216, 1);
+}
+
+formulario-solicitudes .axet__pill--p5 {
+	background: rgba(29, 78, 216, 0.2);
+	color: rgba(29, 78, 216, 1);
+	border-color: rgba(29, 78, 216, 0.24);
+}
+
+formulario-solicitudes .axet__empty {
+	padding: 14px 14px;
+	border: 1px dashed rgba(15, 38, 84, 0.18);
+	border-radius: 14px;
+	color: var(--axet-muted);
+	font-size: 12.5px;
+	background: rgba(239, 246, 255, 0.55);
+}
+
+formulario-solicitudes .axet__skeleton {
+	display: grid;
+	gap: 10px;
+}
+
+formulario-solicitudes .axet__skeleton-line {
+	height: 16px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, rgba(219, 234, 254, 0.55), rgba(239, 246, 255, 0.95), rgba(219, 234, 254, 0.55));
+	background-size: 240% 100%;
+	animation: axet-shimmer 1.2s ease infinite;
+}
+
+@keyframes axet-shimmer {
+	0% {
+		background-position: 0% 0%;
+	}
+	100% {
+		background-position: 200% 0%;
+	}
+}
+
+@media (max-width: 720px) {
+	formulario-solicitudes .axet {
+		padding: 16px;
+	}
+
+	formulario-solicitudes .axet__form {
+		padding: 14px;
+	}
+
+	formulario-solicitudes .axet__grid {
+		grid-template-columns: 1fr;
+	}
+
+	formulario-solicitudes .axet__actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	formulario-solicitudes .axet__button {
+		justify-content: center;
+		width: 100%;
+	}
+}
